@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>家族犯太岁名单</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4ea,#1d0d0b);--card:light-dark(#fff,#2a1411);--ink:light-dark(#2a1512,#f6e9dc);--mute:light-dark(#7a5d55,#c4a99d);--red:#b3191d;--red2:light-dark(#8f1013,#e0484b);--gold:#e2b047;--line:light-dark(#ecd9c6,#4a2620);--soft:light-dark(#f4e6d6,#241210)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;width:100%}
+.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.hide{display:none!important}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 锁定画面 */
+.lock{min-height:100vh;display:grid;place-items:center;background:var(--red);color:#fff6e8;padding:24px}
+.lock form{width:min(100%,380px);text-align:center}
+.lock h1{font-size:clamp(30px,7vw,42px);font-weight:900}
+.lock p{color:#ffe2cc}
+.lock input{border:2px solid var(--gold);background:#7d0f12;color:#fff;margin:8px 0;text-align:center;min-height:50px}
+.lock input::placeholder{color:#f0b9a8}
+.lock button{width:100%;background:var(--gold);border-color:var(--gold);color:#4a0709;font-weight:600;margin-top:6px}
+.err{color:#ffe9a8;min-height:1.6em;font-size:14px}
+
+/* 分页 */
+.tabs{position:sticky;top:0;z-index:5;display:flex;background:#8f1013;padding:0 max(5vw,16px);gap:4px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.tabs button{flex:1 1 0;max-width:220px;min-height:52px;border:0;border-radius:0;background:transparent;color:#ffd9c8;font:600 17px "Noto Sans SC",sans-serif;border-bottom:3px solid transparent}
+.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+.famYr{display:inline-flex;align-items:center;gap:6px;margin-left:4px}.famYr button{min-height:36px;width:40px;padding:0}
+
+/* 年份 */
+.hero{background:var(--red);color:#fff6e8}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:900}
+.yr{display:flex;align-items:center;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
+.yr button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff6e8;font-size:22px;width:48px;padding:0}
+.yr input{width:120px;min-height:48px;border:2px solid var(--gold);background:#7d0f12;color:#fff;text-align:center;font:900 26px "Noto Serif SC",serif;padding:0}
+.gz{font:900 clamp(22px,3.4vw,30px) "Noto Serif SC",serif;color:var(--gold)}
+.hero p{margin:6px 0 0;color:#ffe2cc;max-width:34em}
+.fig{position:relative;aspect-ratio:1;max-width:380px;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* 犯太岁 */
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.g h3{margin:0 0 2px;font-size:20px;font-weight:900;color:var(--red2);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.g h3 small{font:600 14px "Noto Sans SC",sans-serif;color:var(--mute)}
+.g ul{list-style:none;margin:8px 0 0;padding:0}
+.g li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
+.g li>span:last-child{color:var(--mute);white-space:nowrap;font-size:14px}
+.pre{color:var(--red2);font-weight:600;margin-right:4px}
+.fam{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);font-size:14px;padding-top:6px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bar h2{font-size:clamp(24px,4vw,32px)}
+.msg{font-size:14px;color:var(--mute)}
+
+/* 全部家人 */
+.all{background:var(--soft)}
+.filters{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin:14px 0;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;white-space:nowrap;font-size:15px}
+.chk input{width:20px;min-height:20px;margin:0}
+.count{font-size:14px;color:var(--mute);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+td.act{white-space:nowrap;text-align:right}
+td.act button{min-height:36px;padding:0 10px;font-size:14px;margin-left:4px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--red);border-radius:6px;padding:0 6px;margin-left:4px}
+.miss{color:var(--mute);font-size:13px}
+tr.editing td{background:light-dark(#fff8e6,#33200f)}
+.ed{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.4fr) auto auto;gap:8px}
+.ed input,.ed select{min-height:40px;padding:6px 10px}
+.ed button{min-height:40px}
+
+/* 修改名单 */
+.status{border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px;background:var(--card);border:1px solid var(--line)}
+.status.bad{background:var(--gold);color:#3a0507;border-color:var(--gold)}
+.form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.4fr) auto;gap:10px;margin:0 0 14px}
+.edit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.tools>summary,.adm>summary{cursor:pointer;color:var(--red2);font-weight:600;min-height:44px;display:flex;align-items:center}
+.manage{padding-top:0}
+.manage>summary{cursor:pointer;color:var(--red2);font:900 22px "Noto Serif SC",serif;min-height:44px;display:flex;align-items:center}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.pair label{font-size:14px;color:var(--mute)}
+.age{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.age input{width:80px;text-align:center}
+.link{display:flex;gap:8px;margin-top:10px}.link input{font-size:14px}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.fig{max-width:300px}.groups{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters #q{grid-column:1/-1}
+ .form,.ed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form #name,.ed .en{grid-column:1/-1}
+ .pair{grid-template-columns:minmax(0,1fr)}
+ table{font-size:14px}.stack thead{display:none}
+ .stack tr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+ .stack td{border:0;padding:0}.stack td:first-child{font-weight:600}.stack td.act{margin-left:auto}.stack td.empty,.stack tr.editing td{width:100%}
+ .stack td[data-l="哪一家"]{color:var(--mute)}
+}
+</style>
+</head>
+<body>
+
+<section class="lock" id="lock">
+ <form id="lockForm">
+  <h1>家族犯太岁名单</h1>
+  <p id="lockMsg">正在载入…</p>
+  <div id="lockFields" class="hide">
+   <input id="pw" type="password" autocomplete="current-password" placeholder="修改密码">
+   <input id="pw2" type="password" autocomplete="new-password" placeholder="再输入一次" class="hide">
+   <button id="unlockBtn">用修改密码打开</button>
+  </div>
+  <div class="err" id="err" role="alert"></div>
+ </form>
+</section>
+
+<div id="app" class="hide">
+<nav class="tabs" role="tablist">
+ <button role="tab" id="tMain" data-tab="main" aria-selected="true">犯太岁名单</button>
+ <button role="tab" id="tFam" data-tab="family" aria-selected="false">家人名单</button>
+</nav>
+<div id="tabMain">
+<section class="band hero">
+ <div class="wrap top">
+  <div>
+   <h1>今年谁要谢太岁？</h1>
+   <div class="yr">
+    <button id="prev" aria-label="上一年">‹</button>
+    <input id="year" type="number" inputmode="numeric" aria-label="年份">
+    <button id="next" aria-label="下一年">›</button>
+    <span class="gz" id="gz"></span>
+   </div>
+   <p id="rule"></p>
+  </div>
+  <div class="fig"><svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="十二生肖犯太岁圆盘"></svg></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="bar">
+   <h2 id="listTitle">犯太岁名单</h2>
+   <div><button class="primary" id="copy">复制名单</button> <span class="msg" id="copyMsg" role="status"></span></div>
+  </div>
+  <div class="groups" id="groups"></div>
+  <p class="note" id="ageNote"></p>
+ </div>
+</section>
+
+</div>
+<div id="tabFamily" class="hide">
+<section class="band all">
+ <div class="wrap">
+  <h2 style="font-size:clamp(24px,4vw,32px)">家人名单</h2>
+  <p class="note">请大家看看自己的名字、出生年份、生肖对不对。有错的话，请告诉负责改名单的人。</p>
+  <p class="note" id="famYear"></p>
+
+  <div id="editTop" class="hide" style="margin-top:16px">
+   <div class="status" id="saveStatus" role="status"></div>
+   <form class="form" id="form">
+    <input id="name" placeholder="名字（如：陈志明）" required autocomplete="off">
+    <input id="birth" type="number" inputmode="numeric" placeholder="出生年份" required min="1900" max="2100">
+    <select id="sex" required aria-label="性别"><option value="">性别</option><option value="m">男</option><option value="f">女</option></select>
+    <input id="fam" placeholder="哪一家（可不填）" autocomplete="off" list="famList">
+    <button class="primary">添加</button>
+   </form>
+   <datalist id="famList"></datalist>
+  </div>
+
+  <div class="filters">
+   <input id="q" type="search" placeholder="搜索名字" autocomplete="off">
+   <select id="fFam" aria-label="哪一家"></select>
+   <select id="fZi" aria-label="生肖"></select>
+   <label class="chk"><input type="checkbox" id="fHit"> 只看犯太岁</label>
+  </div>
+  <p class="count" id="count"></p>
+  <table class="stack"><thead><tr><th>名字</th><th>哪一家</th><th class="n">出生年</th><th class="n">虚岁</th><th>生肖</th><th class="act"></th></tr></thead><tbody id="rows"></tbody></table>
+ </div>
+</section>
+
+<details class="band all manage" id="manage">
+ <summary class="wrap">修改名单</summary>
+ <div class="wrap">
+  <div id="login">
+   <p class="note">要添加、编辑或删除家人，请输入修改密码。</p>
+   <div class="link"><input id="lpw" type="password" placeholder="修改密码" autocomplete="current-password"><button class="primary" id="lBtn">进入</button></div>
+   <p class="msg" id="lMsg"></p>
+  </div>
+  <div id="editTools" class="hide">
+   <div class="edit">
+    <div class="age" style="margin-top:0"><span>虚岁未满</span><input id="adultAge" type="number" inputmode="numeric" min="1" max="30"><span>岁写「童子／童女」，满了写「弟子／信女」</span></div>
+    <details class="tools">
+     <summary>一次添加很多人</summary>
+     <p class="note">每行一人：名字 出生年份 男/女 哪一家（可不填），用空格隔开。例如：<br>陈阿妹 1948 女 大伯家</p>
+     <textarea id="bulk" rows="6"></textarea>
+     <p><button id="bulkBtn">全部添加</button> <span id="bulkMsg" class="msg"></span></p>
+    </details>
+    <details class="tools">
+     <summary>分享链接</summary>
+     <p class="note">把这个链接发到家族群，家人打开就能看名单，不需要密码，但不能修改。</p>
+     <div class="link"><input id="share" readonly><button id="shareBtn">复制</button></div>
+     <p class="msg" id="shareMsg"></p>
+    </details>
+    <p style="margin:10px 0 0"><button id="dl">下载 data.json（备份）</button> <button id="logout">退出修改</button></p>
+   </div>
+
+   <details class="edit adm" id="adminBox">
+    <summary>管理员设定</summary>
+    <div id="adminLock">
+     <p class="note" id="adminLockMsg"></p>
+     <div class="pair"><input id="ap1" type="password" placeholder="管理员密码" autocomplete="off"><input id="ap2" type="password" placeholder="再输入一次" autocomplete="off" class="hide"></div>
+     <p><button class="primary" id="apBtn">进入</button> <span id="apMsg" class="msg"></span></p>
+    </div>
+    <div id="adminArea" class="hide">
+     <h3 style="margin:10px 0 0;color:var(--red2)">GitHub 自动保存设定</h3>
+     <div class="pair">
+      <label>GitHub 用户名<input id="ghOwner" autocomplete="off" autocapitalize="off"></label>
+      <label>Repo 名字<input id="ghRepo" autocomplete="off" autocapitalize="off"></label>
+      <label>分支<input id="ghBranch" value="main" autocomplete="off" autocapitalize="off"></label>
+      <label>钥匙（token）<input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+     </div>
+     <p><button class="primary" id="ghSave">测试并保存</button> <span id="ghMsg" class="msg"></span></p>
+     <h3 style="margin:22px 0 0;color:var(--red2)">更换修改密码</h3>
+     <div class="pair"><input id="np1" type="password" placeholder="新的修改密码" autocomplete="new-password"><input id="np2" type="password" placeholder="再输入一次" autocomplete="new-password"></div>
+     <p><button id="pwBtn">使用新密码</button> <span id="pwMsg" class="msg"></span></p>
+     <h3 style="margin:22px 0 0;color:var(--red2)">换一个新的分享链接</h3>
+     <p class="note">如果链接被转给了外人，可以换一个新的。旧链接会马上失效，要把新链接重新发给家人。</p>
+     <p><button id="rekeyBtn">换新链接</button> <span id="rekeyMsg" class="msg"></span></p>
+    </div>
+   </details>
+  </div>
+ </div>
+</details>
+</div>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const Z='鼠牛虎兔龙蛇马羊猴鸡狗猪',BR='子丑寅卯辰巳午未申酉戌亥',ST='甲乙丙丁戊己庚辛壬癸';
+const HAI={0:7,7:0,1:6,6:1,2:5,5:2,3:4,4:3,8:11,11:8,9:10,10:9};
+const PO={0:9,9:0,6:3,3:6,4:1,1:4,10:7,7:10,2:11,11:2,5:8,8:5};
+const KINDS=[['值太岁','本命年'],['冲太岁','正冲'],['害太岁','相害'],['破太岁','相破']];
+const md=(a,n)=>((a%n)+n)%n, zi=y=>md(y-4,12);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const KEYSTORE='taisui-k';
+
+/* 状态 */
+let file=null;                       // data.json 内容
+let viewKey=null,viewKeyB64='';      // 看名单用的钥匙（在分享链接里）
+let members=[],adultAge=16;          // 名单
+let gh=null,admin=null;              // 只有输入修改密码才解得开
+let editPw='',role='view',isAdmin=false,firstTime=false,sha=null;
+let base=null;                       // 上次和 GitHub 同步时的样子
+let year=new Date().getFullYear(),editing='',dupKey='';
+let saveTimer=null,saving=false,pending=false;
+
+/* ---- 加密 ---- */
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=u=>{let s='';for(const b of new Uint8Array(u))s+=String.fromCharCode(b);return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const toUrl=s=>s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const fromUrl=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return s};
+const ITER=300000;
+const importKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function pwKey(pw,salt,iter){
+ const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey','deriveBits']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encKey(obj,key){const iv=crypto.getRandomValues(new Uint8Array(12));return {iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(obj))))}}
+async function decKey(blob,key){return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(blob.iv)},key,unb64(blob.ct))))}
+async function encPw(obj,pw){const salt=crypto.getRandomValues(new Uint8Array(16));return {salt:b64(salt),iter:ITER,...await encKey(obj,await pwKey(pw,salt,ITER))}}
+async function decPw(blob,pw){return decKey(blob,await pwKey(pw,unb64(blob.salt),blob.iter||ITER))}
+async function hashAdmin(pw,saltB64){
+ const salt=saltB64?unb64(saltB64):crypto.getRandomValues(new Uint8Array(16));
+ const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveBits']);
+ return {salt:b64(salt),hash:b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},k,256))};
+}
+async function newViewKey(){const raw=crypto.getRandomValues(new Uint8Array(32));viewKeyB64=b64(raw);viewKey=await importKey(raw)}
+async function useViewKey(b){viewKeyB64=b;viewKey=await importKey(unb64(b))}
+
+/* ---- 资料 ---- */
+function cleanMembers(list){return (list||[]).filter(m=>m&&m.n&&+m.y).map(m=>({id:String(m.id),n:String(m.n),y:+m.y,f:m.f?String(m.f):'',g:m.g==='m'||m.g==='f'?m.g:''}))}
+function setView(v){members=cleanMembers(v.members);adultAge=+v.adultAge>0?+v.adultAge:16}
+function setSecret(s){
+ gh=s.gh&&s.gh.token?{owner:String(s.gh.owner),repo:String(s.gh.repo),branch:String(s.gh.branch||'main'),token:String(s.gh.token)}:null;
+ admin=s.admin&&s.admin.hash?{salt:String(s.admin.salt),hash:String(s.admin.hash)}:null;
+}
+const state=()=>({members,adultAge,gh,admin,viewKeyB64});
+async function buildFile(s){
+ return {v:2,view:await encKey({members:s.members,adultAge:s.adultAge},viewKey),edit:await encPw({viewKey:s.viewKeyB64,gh:s.gh,admin:s.admin},editPw)};
+}
+const dupOf=(list,n,y)=>list.find(m=>m.n.replace(/\s/g,'')===String(n).replace(/\s/g,'')&&m.y===+y);
+
+/* 把我这边的改动补到 GitHub 上最新的名单里 */
+function merge(remote){
+ const bm=new Map(base.members.map(m=>[m.id,m])),lm=new Map(members.map(m=>[m.id,m]));
+ let out=remote.members.map(m=>({...m}));
+ for(const id of bm.keys())if(!lm.has(id))out=out.filter(m=>m.id!==id);
+ for(const m of members){
+  const b=bm.get(m.id),i=out.findIndex(x=>x.id===m.id);
+  if(!b){if(i<0){const d=dupOf(out,m.n,m.y);if(!d||d.g!==m.g)out.push({...m})}}
+  else if(!same(b,m)&&i>=0)out[i]={...m};
+ }
+ const pick=k=>!same(state()[k],base[k])?state()[k]:remote[k];
+ return {members:out,adultAge:pick('adultAge'),gh:pick('gh'),admin:pick('admin'),viewKeyB64:pick('viewKeyB64')};
+}
+async function readRemote(data){
+ let sec;try{sec=await decPw(data.edit,editPw)}catch(e){throw 'pw'}
+ const key=await importKey(unb64(sec.viewKey));const v=await decKey(data.view,key);
+ return {members:cleanMembers(v.members),adultAge:+v.adultAge>0?+v.adultAge:16,gh:sec.gh||null,admin:sec.admin||null,viewKeyB64:sec.viewKey};
+}
+async function applyState(s){setView(s);setSecret(s);if(s.viewKeyB64!==viewKeyB64)await useViewKey(s.viewKeyB64)}
+
+/* ---- GitHub ---- */
+const api=(p,opt={})=>fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/data.json${p||''}`,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+gh.token,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+async function ghGet(){
+ const r=await api('?ref='+encodeURIComponent(gh.branch)+'&t='+Date.now());
+ if(r.status===404)return {sha:null,data:null};
+ if(!r.ok)throw r.status;
+ const j=await r.json();return {sha:j.sha,data:JSON.parse(atob(j.content.replace(/\s/g,'')))};
+}
+async function ghPut(data){
+ const body={message:'update',content:btoa(JSON.stringify(data)),branch:gh.branch};if(sha)body.sha=sha;
+ const r=await api('',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw r.status;
+ sha=(await r.json()).content.sha;
+}
+function status(t,bad){const s=$('saveStatus');s.textContent=t;s.classList.toggle('bad',!!bad)}
+function why(c){
+ if(c==='pw')return '管理员刚换了修改密码，这次的修改没存到。请按「退出修改」，用新密码重新进入。';
+ if(c===401||c===403)return 'GitHub 钥匙失效或没有权限，请管理员到「管理员设定」换一把新的钥匙。';
+ if(c===404)return '找不到这个 repo，请管理员检查「管理员设定」里的 GitHub 设定。';
+ return '网络不稳，还没存成功，稍后会自动再试。';
+}
+function queueSave(){
+ if(!gh){status('还没设定 GitHub 自动保存：改动只在这台设备。请管理员到「管理员设定」填好。',true);return}
+ status('保存中…');clearTimeout(saveTimer);saveTimer=setTimeout(doSave,1200);
+}
+async function doSave(){
+ saveTimer=null;
+ if(saving){pending=true;return}
+ saving=true;pending=false;
+ try{
+  for(let tries=0;;tries++){
+   const snap=clone(state());
+   try{const f=await buildFile(snap);await ghPut(f);file=f;base=snap;break}
+   catch(c){
+    if((c!==409&&c!==422)||tries>=4)throw c;
+    const r=await ghGet();const remote=await readRemote(r.data);sha=r.sha;
+    const merged=merge(remote);await applyState(merged);base=remote;render();
+    if(same(merged,remote)){base=clone(merged);break}
+   }
+  }
+  status(pending?'保存中…':'已保存到 GitHub ✓ 大约一分钟后家人重新打开就会看到');
+ }catch(c){status(why(c),true);if(typeof c!=='number'&&c!=='pw'||c>=500||c===409||c===422)setTimeout(queueSave,15000)}
+ saving=false;if(pending)doSave();
+}
+
+/* ---- 显示 ---- */
+function hits(y){const t=zi(y);return [t,md(t+6,12),HAI[t],PO[t]]}
+const ageOf=m=>year-m.y+1;
+function prefix(m){if(!m.g)return '';const kid=ageOf(m)<adultAge;return m.g==='m'?(kid?'童子':'弟子'):(kid?'童女':'信女')}
+const preHtml=m=>`<span class="pre">${prefix(m)||'<span class="miss">未填性别</span>'}</span>`;
+function drawWheel(h){
+ let out='<circle cx="200" cy="200" r="190" fill="#8f1013"/><circle cx="200" cy="200" r="186" fill="none" stroke="#e2b047" stroke-width="2"/>';
+ for(let i=0;i<12;i++){
+  const a=(i*30-90)*Math.PI/180,x=200+148*Math.cos(a),y=200+148*Math.sin(a),k=h.indexOf(i),on=k>=0;
+  out+=`<circle cx="${x}" cy="${y}" r="30" fill="${on?'#e2b047':'rgba(255,255,255,.08)'}" stroke="${on?'#fff3cf':'rgba(255,255,255,.25)'}"/>`;
+  out+=`<text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" font-family="Noto Serif SC,serif" font-weight="900" fill="${on?'#5a0a0c':'#ffd9c8'}">${Z[i]}</text>`;
+  if(on)out+=`<text x="${200+102*Math.cos(a)}" y="${200+102*Math.sin(a)+5}" text-anchor="middle" font-size="14" fill="#ffe9a8">${KINDS[k][0][0]}</text>`;
+ }
+ out+=`<text x="200" y="196" text-anchor="middle" font-size="22" fill="#ffe2cc" font-family="Noto Serif SC,serif">${year}</text><text x="200" y="232" text-anchor="middle" font-size="34" font-weight="900" fill="#e2b047" font-family="Noto Serif SC,serif">${Z[zi(year)]}年</text>`;
+ $('wheel').innerHTML=out;
+}
+function fillFilters(){
+ const fams=[...new Set(members.map(m=>m.f).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh'));
+ const cur=$('fFam').value;
+ $('fFam').innerHTML='<option value="">全部家族</option>'+fams.map(f=>`<option value="${esc(f)}">${esc(f)}（${members.filter(m=>m.f===f).length}）</option>`).join('')+(members.some(m=>!m.f)?'<option value="-">没填家族</option>':'');
+ $('fFam').value=[...$('fFam').options].some(o=>o.value===cur)?cur:'';
+ const cz=$('fZi').value;
+ $('fZi').innerHTML='<option value="">全部生肖</option>'+[...Z].map((z,i)=>{const c=members.filter(m=>zi(m.y)===i).length;return `<option value="${i}">${z}（${c}）</option>`}).join('');
+ $('fZi').value=cz;
+ $('famList').innerHTML=fams.map(f=>`<option value="${esc(f)}">`).join('');
+}
+function rowHtml(m,h){
+ const k=h.indexOf(zi(m.y));
+ if(editing===m.id)return `<tr class="editing"><td colspan="6"><div class="ed">
+  <input class="en" id="eN" value="${esc(m.n)}" aria-label="名字">
+  <input id="eY" type="number" inputmode="numeric" value="${esc(m.y)}" aria-label="出生年份">
+  <select id="eG" aria-label="性别"><option value="">性别</option><option value="m"${m.g==='m'?' selected':''}>男</option><option value="f"${m.g==='f'?' selected':''}>女</option></select>
+  <input id="eF" value="${esc(m.f)}" placeholder="哪一家" list="famList" aria-label="哪一家">
+  <button class="primary" data-save="${esc(m.id)}">保存</button><button data-cancel="1">取消</button></div></td></tr>`;
+ return `<tr><td>${preHtml(m)}${esc(m.n)}</td><td>${esc(m.f||'')}</td><td class="n">${esc(m.y)} 年</td><td class="n">${ageOf(m)} 岁</td><td>属${Z[zi(m.y)]}${k>=0?'<span class="tag">'+KINDS[k][0]+'</span>':''}</td><td class="act">${role==='edit'?`<button data-edit="${esc(m.id)}">编辑</button><button data-del="${esc(m.id)}">删除</button>`:''}</td></tr>`;
+}
+function render(){
+ const h=hits(year);
+ $('year').value=year;if(document.activeElement!==$('adultAge'))$('adultAge').value=adultAge;
+ $('gz').textContent=ST[md(year-4,10)]+BR[zi(year)]+' '+Z[zi(year)]+'年';
+ $('rule').textContent=`今年犯太岁：${KINDS.map((k,i)=>k[0][0]+Z[h[i]]).join('、')}`;
+ $('listTitle').textContent=year+' 犯太岁名单';
+ $('ageNote').textContent=`年龄按 ${year} 年的虚岁计算。虚岁未满 ${adultAge} 岁写童子／童女，满 ${adultAge} 岁写弟子／信女。`;
+ $('famYear').innerHTML=`称呼和虚岁按 <b>${year}</b> 年计算<span class="famYr"><button data-d="-1" aria-label="上一年">‹</button><button data-d="1" aria-label="下一年">›</button></span>`;
+ drawWheel(h);
+ $('groups').innerHTML=KINDS.map((k,i)=>{
+  const ppl=members.filter(m=>zi(m.y)===h[i]).sort((a,b)=>a.y-b.y);
+  return `<div class="g"><h3>${k[0]} · 属${Z[h[i]]}<small>${k[1]} · ${ppl.length} 人</small></h3>${ppl.length?'<ul>'+ppl.map(m=>`<li><span>${preHtml(m)}${esc(m.n)}${m.f?' <span class="fam">'+esc(m.f)+'</span>':''}</span><span>${esc(m.y)} 年 · ${ageOf(m)} 岁</span></li>`).join('')+'</ul>':'<div class="empty">名单里没有属'+Z[h[i]]+'的人</div>'}</div>`}).join('');
+ fillFilters();
+ const q=$('q').value.trim().replace(/\s/g,''),ff=$('fFam').value,fz=$('fZi').value,fh=$('fHit').checked;
+ const list=members.filter(m=>(!q||m.n.replace(/\s/g,'').includes(q))&&(!ff||(ff==='-'?!m.f:m.f===ff))&&(fz===''||zi(m.y)===+fz)&&(!fh||h.includes(zi(m.y))))
+  .sort((a,b)=>(a.f||'￿').localeCompare(b.f||'￿','zh')||a.y-b.y);
+ $('count').textContent=list.length===members.length?`共 ${members.length} 人`:`找到 ${list.length} 人（全部 ${members.length} 人）`;
+ $('rows').innerHTML=list.length?list.map(m=>rowHtml(m,h)).join(''):`<tr><td colspan="6" class="empty">${members.length?'没有符合的人':'还没有家人资料'}</td></tr>`;
+ if(editing)$('eN')?.focus();
+}
+function changed(){render();queueSave()}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function add(n,y,g,f){
+ n=String(n).trim();y=parseInt(y,10);if(!n||!(y>1900&&y<2100))return false;
+ members.push({id:newId(),n,y,g:g==='m'||g==='f'?g:'',f:String(f||'').trim()});return true;
+}
+function shareUrl(){return location.origin+location.pathname+'#k='+toUrl(viewKeyB64)}
+function roleUI(){
+ const ed=role==='edit';
+ $('editTop').classList.toggle('hide',!ed);$('editTools').classList.toggle('hide',!ed);$('login').classList.toggle('hide',ed);
+ $('manage').querySelector('summary').textContent=ed?'修改名单（已进入修改）':'修改名单';
+ if(ed){$('share').value=shareUrl();adminUI()}
+}
+function adminUI(){
+ $('adminLock').classList.toggle('hide',isAdmin);$('adminArea').classList.toggle('hide',!isAdmin);
+ $('ap2').classList.toggle('hide',!!admin);
+ $('adminLockMsg').textContent=admin?'GitHub 设定、更换修改密码、换分享链接，只有管理员能改。':'第一次使用：请设定管理员密码（至少 8 个字，不要和修改密码一样，也不要告诉其他人）。';
+ $('apBtn').textContent=admin?'进入':'设定管理员密码';
+ if(isAdmin){
+  if(gh){$('ghOwner').value=gh.owner;$('ghRepo').value=gh.repo;$('ghBranch').value=gh.branch;$('ghToken').value=gh.token}
+  else{const m=location.hostname.match(/^([^.]+)\.github\.io$/);if(m){$('ghOwner').value=m[1];$('ghRepo').value=location.pathname.split('/').filter(Boolean)[0]||m[1]+'.github.io'}}
+ }
+}
+function showApp(){$('lock').classList.add('hide');$('app').classList.remove('hide');roleUI();render()}
+
+/* ---- 进入修改模式 ---- */
+async function enterEdit(pw){
+ if(firstTime){
+  editPw=pw;await newViewKey();setView({});setSecret({});base=clone(state());role='edit';
+  showApp();showTab('family');$('manage').open=true;$('adminBox').open=true;status('还没设定 GitHub 自动保存，请先到下面的「管理员设定」设定管理员密码和 GitHub。',true);return true;
+ }
+ let sec;try{sec=await decPw(file.edit,pw)}catch(e){return false}
+ editPw=pw;setSecret(sec);
+ if(sec.viewKey!==viewKeyB64){await useViewKey(sec.viewKey);setView(await decKey(file.view,viewKey))}
+ if(gh){try{const r=await ghGet();if(r.data){const remote=await readRemote(r.data);await applyState(remote);file=r.data}sha=r.sha}catch(e){}}
+ try{localStorage.setItem(KEYSTORE,viewKeyB64)}catch(e){}
+ base=clone(state());role='edit';
+ status(gh?'已进入修改模式。改了会自动保存到 GitHub。':'还没设定 GitHub 自动保存，请管理员到「管理员设定」填好。',!gh);
+ return true;
+}
+$('lockForm').addEventListener('submit',async e=>{
+ e.preventDefault();const pw=$('pw').value;$('err').textContent='';
+ if(firstTime){if(pw.length<8){$('err').textContent='密码至少 8 个字，越长越安全';return}if(pw!==$('pw2').value){$('err').textContent='两次输入的密码不一样';return}}
+ $('unlockBtn').textContent='打开中…';
+ const ok=await enterEdit(pw);
+ $('unlockBtn').textContent=firstTime?'开始建立名单':'用修改密码打开';
+ if(!ok){$('err').textContent='密码不对';return}
+ if(!firstTime)showApp();
+});
+$('lBtn').addEventListener('click',async()=>{
+ $('lMsg').textContent='检查中…';
+ if(await enterEdit($('lpw').value)){$('lpw').value='';$('lMsg').textContent='';roleUI();render()}
+ else $('lMsg').textContent='修改密码不对';
+});
+$('lpw').addEventListener('keydown',e=>{if(e.key==='Enter')$('lBtn').click()});
+$('logout').addEventListener('click',()=>{if(saving||saveTimer){status('还在保存，请等一下再退出',true);return}location.reload()});
+
+/* ---- 修改名单 ---- */
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('name').value.trim(),y=parseInt($('birth').value,10),d=dupOf(members,n,y),key=n+'|'+y;
+ if(d&&dupKey!==key){dupKey=key;status(`名单里已经有「${d.n}」（${d.y} 年）。如果真的是另一个人，请再按一次「添加」。`,true);return}
+ dupKey='';
+ if(add(n,y,$('sex').value,$('fam').value)){const f=$('fam').value;$('form').reset();$('fam').value=f;changed();$('name').focus()}
+});
+$('rows').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||role!=='edit')return;
+ if(b.dataset.edit){editing=b.dataset.edit;render();return}
+ if(b.dataset.cancel){editing='';render();return}
+ if(b.dataset.save){
+  const m=members.find(x=>x.id===b.dataset.save),n=$('eN').value.trim(),y=parseInt($('eY').value,10);
+  if(!m)return;if(!n||!(y>1900&&y<2100)){$('eY').focus();return}
+  Object.assign(m,{n,y,g:$('eG').value,f:$('eF').value.trim()});editing='';changed();return;
+ }
+ const id=b.dataset.del;if(!id)return;
+ if(b.textContent!=='确定删除？'){b.textContent='确定删除？';return}
+ members=members.filter(x=>x.id!==id);changed();
+});
+$('rows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.ed')){e.preventDefault();$('rows').querySelector('[data-save]')?.click()}if(e.key==='Escape'&&editing){editing='';render()}});
+$('bulkBtn').addEventListener('click',()=>{
+ let c=0,skip=0;
+ for(const line of $('bulk').value.split('\n')){
+  const p=line.trim().split(/\s+/);const yi=p.findIndex(x=>/^\d{4}$/.test(x));if(yi<1)continue;
+  let rest=p.slice(yi+1),g='';if(rest[0]==='男'||rest[0]==='女'){g=rest[0]==='男'?'m':'f';rest=rest.slice(1)}
+  const n=p.slice(0,yi).join(' ');if(dupOf(members,n,p[yi])){skip++;continue}
+  if(add(n,p[yi],g,rest.join(' ')))c++;
+ }
+ if(c){$('bulk').value='';changed()}
+ $('bulkMsg').textContent=(c?`已添加 ${c} 人`:'没有新添加')+(skip?`，${skip} 人名单里已经有了，所以跳过`:'');
+});
+$('adultAge').addEventListener('change',()=>{const v=parseInt($('adultAge').value,10);if(v>0&&v<=30&&v!==adultAge){adultAge=v;changed()}else render()});
+$('shareBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('share').value);$('shareMsg').textContent='已复制，可以贴到家族群'}catch(e){$('share').select();$('shareMsg').textContent='请长按上面的链接手动复制'}});
+$('dl').addEventListener('click',async()=>{
+ const data=await buildFile(state());
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='data.json';document.body.appendChild(a);a.click();a.remove();
+});
+
+/* ---- 管理员 ---- */
+$('apBtn').addEventListener('click',async()=>{
+ const a=$('ap1').value;$('apMsg').textContent='';
+ if(!admin){
+  if(a.length<8){$('apMsg').textContent='至少 8 个字';return}
+  if(a!==$('ap2').value){$('apMsg').textContent='两次输入不一样';return}
+  if(a===editPw){$('apMsg').textContent='不要和修改密码一样';return}
+  $('apMsg').textContent='设定中…';admin=await hashAdmin(a);isAdmin=true;$('ap1').value=$('ap2').value='';$('apMsg').textContent='';adminUI();if(gh)queueSave();return;
+ }
+ $('apMsg').textContent='检查中…';
+ if((await hashAdmin(a,admin.salt)).hash!==admin.hash){$('apMsg').textContent='管理员密码不对';return}
+ isAdmin=true;$('ap1').value='';$('apMsg').textContent='';adminUI();
+});
+$('ghSave').addEventListener('click',async()=>{
+ if(!isAdmin)return;
+ const next={owner:$('ghOwner').value.trim(),repo:$('ghRepo').value.trim(),branch:$('ghBranch').value.trim()||'main',token:$('ghToken').value.trim()};
+ if(!next.owner||!next.repo||!next.token){$('ghMsg').textContent='请把四格都填好';return}
+ const old=gh;gh=next;$('ghMsg').textContent='测试中…';
+ try{
+  const r=await ghGet();sha=r.sha;
+  if(r.data){const remote=await readRemote(r.data);await applyState({...merge(remote),gh:next});base=remote}
+  else base={members:[],adultAge:16,gh:null,admin:null,viewKeyB64};
+  const f=await buildFile(state());await ghPut(f);file=f;base=clone(state());
+  $('ghMsg').textContent='成功！以后改名单都会自动保存';status('已开启 GitHub 自动保存，改了会自动存好。');roleUI();render();
+ }catch(c){gh=old;$('ghMsg').textContent=typeof c==='number'||c==='pw'?why(c):'连不上 GitHub，请检查网络'}
+});
+$('pwBtn').addEventListener('click',()=>{
+ if(!isAdmin)return;
+ const a=$('np1').value;if(a.length<8){$('pwMsg').textContent='密码至少 8 个字';return}if(a!==$('np2').value){$('pwMsg').textContent='两次输入不一样';return}
+ editPw=a;$('np1').value=$('np2').value='';$('pwMsg').textContent='已换好，记得告诉要帮忙改名单的家人';changed();
+});
+$('rekeyBtn').addEventListener('click',async()=>{
+ if(!isAdmin)return;
+ if($('rekeyBtn').textContent!=='确定换？旧链接会失效'){$('rekeyBtn').textContent='确定换？旧链接会失效';return}
+ await newViewKey();try{localStorage.setItem(KEYSTORE,viewKeyB64)}catch(e){}
+ history.replaceState(null,'',shareUrl());$('share').value=shareUrl();
+ $('rekeyBtn').textContent='换新链接';$('rekeyMsg').textContent='已换好。新链接在「分享链接」里，记得重新发到家族群。';changed();
+});
+window.addEventListener('beforeunload',e=>{if(saving||saveTimer){e.preventDefault();e.returnValue=''}});
+
+/* ---- 分页 ---- */
+function showTab(t){
+ const fam=t==='family';
+ $('tabMain').classList.toggle('hide',fam);$('tabFamily').classList.toggle('hide',!fam);
+ $('tMain').setAttribute('aria-selected',String(!fam));$('tFam').setAttribute('aria-selected',String(fam));
+ window.scrollTo(0,0);
+}
+$('tMain').addEventListener('click',()=>showTab('main'));
+$('tFam').addEventListener('click',()=>showTab('family'));
+$('famYear').addEventListener('click',e=>{const b=e.target.closest('button');if(b){year+=+b.dataset.d;render()}});
+
+/* ---- 年份、筛选、复制 ---- */
+$('prev').addEventListener('click',()=>{year--;render()});
+$('next').addEventListener('click',()=>{year++;render()});
+$('year').addEventListener('change',()=>{const v=parseInt($('year').value,10);if(v>1900&&v<2200)year=v;render()});
+for(const id of ['q','fFam','fZi','fHit'])$(id).addEventListener(id==='q'?'input':'change',render);
+$('copy').addEventListener('click',async()=>{
+ const h=hits(year);let t=`${year} ${$('gz').textContent} 犯太岁名单\n`;
+ KINDS.forEach((k,i)=>{const ppl=members.filter(m=>zi(m.y)===h[i]).sort((a,b)=>a.y-b.y);t+=`\n【${k[0]}·属${Z[h[i]]}】\n`+(ppl.length?ppl.map(m=>`${prefix(m)?prefix(m)+' ':''}${m.n}${m.f?'（'+m.f+'）':''} ${m.y}年`).join('\n'):'（无）')+'\n'});
+ try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='已复制，可以贴到 WhatsApp'}catch(e){$('copyMsg').textContent='复制不了，请长按名单手动复制'}
+});
+
+/* ---- 启动 ---- */
+function lockScreen(msg){$('lockMsg').textContent=msg;$('lockFields').classList.remove('hide')}
+(async()=>{
+ if(!window.crypto||!crypto.subtle){$('lockMsg').textContent='这个浏览器打不开，请用 Chrome 或 Safari 打开网址（要是 https 开头）';return}
+ try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok)file=await r.json()}catch(e){}
+ if(!file||!file.view){
+  firstTime=true;$('pw2').classList.remove('hide');$('pw').autocomplete='new-password';$('unlockBtn').textContent='开始建立名单';
+  lockScreen('还没有名单。请先设定一个修改密码（至少 8 个字）。');return;
+ }
+ const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
+ let k=m?fromUrl(m[1]):'';if(!k){try{k=localStorage.getItem(KEYSTORE)||''}catch(e){}}
+ if(k){
+  try{await useViewKey(k);setView(await decKey(file.view,viewKey));try{localStorage.setItem(KEYSTORE,k)}catch(e){}showApp();return}
+  catch(e){try{localStorage.removeItem(KEYSTORE)}catch(x){}lockScreen('这个链接已经失效了。请向家人要最新的分享链接。');return}
+ }
+ lockScreen('请用家族群里的分享链接打开（不需要密码）。负责修改名单的人可以输入修改密码。');
+})();
+}
+</script>
+</body>
+</html>
