@@ -198,7 +198,7 @@ tr.editing td{background:light-dark(#fff8e6,#33200f)}
   </div>
   <div id="editTools" class="hide">
    <div class="edit">
-    <div class="age" style="margin-top:0"><span>虚岁未满</span><input id="adultAge" type="number" inputmode="numeric" min="1" max="30"><span>岁写「童子／童女」，满了写「弟子／信女」</span></div>
+    <div class="age" style="margin-top:0"><span>虚岁未满</span><input id="adultAge" type="number" inputmode="numeric" min="1" max="30"><span>岁写「花子／花女」，满了写「弟子／信女」</span></div>
     <details class="tools">
      <summary>一次添加很多人</summary>
      <p class="note">每行一人：名字 出生年份 男/女 哪一家（可不填），用空格隔开。例如：<br>陈阿妹 1948 女 大伯家</p>
@@ -248,9 +248,7 @@ tr.editing td{background:light-dark(#fff8e6,#33200f)}
 <script>
 {
 const Z='鼠牛虎兔龙蛇马羊猴鸡狗猪',BR='子丑寅卯辰巳午未申酉戌亥',ST='甲乙丙丁戊己庚辛壬癸';
-const HAI={0:7,7:0,1:6,6:1,2:5,5:2,3:4,4:3,8:11,11:8,9:10,10:9};
-const PO={0:9,9:0,6:3,3:6,4:1,1:4,10:7,7:10,2:11,11:2,5:8,8:5};
-const KINDS=[['值太岁','本命年'],['冲太岁','正冲'],['害太岁','相害'],['破太岁','相破']];
+const KINDS=[['值太岁','本命年'],['冲太岁','正冲'],['偏冲太岁','偏冲'],['偏冲太岁','偏冲']];
 const md=(a,n)=>((a%n)+n)%n, zi=y=>md(y-4,12);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -371,9 +369,9 @@ async function doSave(){
 }
 
 /* ---- 显示 ---- */
-function hits(y){const t=zi(y);return [t,md(t+6,12),HAI[t],PO[t]]}
+function hits(y){const t=zi(y);return [t,md(t+6,12),md(t+3,12),md(t+9,12)]}  // 子午卯酉、寅申巳亥、辰戌丑未 同组四个
 const ageOf=m=>year-m.y+1;
-function prefix(m){if(!m.g)return '';const kid=ageOf(m)<adultAge;return m.g==='m'?(kid?'童子':'弟子'):(kid?'童女':'信女')}
+function prefix(m){if(!m.g)return '';const kid=ageOf(m)<adultAge;return m.g==='m'?(kid?'花子':'弟子'):(kid?'花女':'信女')}
 const preHtml=m=>`<span class="pre">${prefix(m)||'<span class="miss">未填性别</span>'}</span>`;
 function drawWheel(h){
  let out='<circle cx="200" cy="200" r="190" fill="#8f1013"/><circle cx="200" cy="200" r="186" fill="none" stroke="#e2b047" stroke-width="2"/>';
@@ -410,9 +408,9 @@ function render(){
  const h=hits(year);
  $('year').value=year;if(document.activeElement!==$('adultAge'))$('adultAge').value=adultAge;
  $('gz').textContent=ST[md(year-4,10)]+BR[zi(year)]+' '+Z[zi(year)]+'年';
- $('rule').textContent=`今年犯太岁：${KINDS.map((k,i)=>k[0][0]+Z[h[i]]).join('、')}`;
+ $('rule').textContent=`今年犯太岁：${h.map(i=>Z[i]).join('、')}（值${Z[h[0]]}、冲${Z[h[1]]}、偏冲${Z[h[2]]}${Z[h[3]]}）`;
  $('listTitle').textContent=year+' 犯太岁名单';
- $('ageNote').textContent=`年龄按 ${year} 年的虚岁计算。虚岁未满 ${adultAge} 岁写童子／童女，满 ${adultAge} 岁写弟子／信女。`;
+ $('ageNote').textContent=`年龄按 ${year} 年的虚岁计算。虚岁未满 ${adultAge} 岁写花子／花女，满 ${adultAge} 岁写弟子／信女。`;
  $('famYear').innerHTML=`称呼和虚岁按 <b>${year}</b> 年计算<span class="famYr"><button data-d="-1" aria-label="上一年">‹</button><button data-d="1" aria-label="下一年">›</button></span>`;
  drawWheel(h);
  $('groups').innerHTML=KINDS.map((k,i)=>{
